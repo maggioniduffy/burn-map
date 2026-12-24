@@ -1,0 +1,195 @@
+{
+  "our_total_ha": 10141.92,
+  "published": {
+    "idecor": {
+      "ha": 10644,
+      "source": "IDECOR, burned area layer 2024",
+      "url": "https://www.idecor.gob.ar",
+      "our_difference_ha": -502.08,
+      "our_difference_percent": -4.72
+    }
+  },
+  "shape_vs_idecor": {
+    "idecor_rasterised_ha": 10638.52,
+    "both_ha": 10005.64,
+    "only_ours_ha": 136.28,
+    "only_idecor_ha": 632.88,
+    "iou": 0.9286,
+    "share_of_ours_in_idecor": 0.9866,
+    "share_of_idecor_in_ours": 0.9405
+  },
+  "disagreement": {
+    "only_ours": {
+      "ha": 136.28,
+      "dnbr_percentiles": {
+        "p5": 0.1058,
+        "p25": 0.1479,
+        "p50": 0.2251,
+        "p75": 0.3376,
+        "p95": 0.4777
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 136.28,
+      "largest_pieces_ha": [
+        17.84,
+        8.68,
+        7.32,
+        7.2,
+        6.44
+      ],
+      "share_within_40m_of_agreed": 0.7584
+    },
+    "only_idecor": {
+      "ha": 632.88,
+      "dnbr_percentiles": {
+        "p5": -0.0047,
+        "p25": 0.0387,
+        "p50": 0.0663,
+        "p75": 0.086,
+        "p95": 0.0982
+      },
+      "masked_ha": 0.84,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 9.72,
+      "largest_pieces_ha": [
+        12.08,
+        10.56,
+        7.48,
+        6.96,
+        6.72
+      ],
+      "share_within_40m_of_agreed": 0.925
+    }
+  },
+  "threshold_sensitivity": {
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
+    "rows": [
+      {
+        "dnbr_threshold": 0.05,
+        "total_ha": 10863.04,
+        "iou_with_idecor": 0.9408
+      },
+      {
+        "dnbr_threshold": 0.08,
+        "total_ha": 10437.72,
+        "iou_with_idecor": 0.9399
+      },
+      {
+        "dnbr_threshold": 0.1,
+        "total_ha": 10141.92,
+        "iou_with_idecor": 0.9286
+      },
+      {
+        "dnbr_threshold": 0.12,
+        "total_ha": 9848.72,
+        "iou_with_idecor": 0.9052
+      },
+      {
+        "dnbr_threshold": 0.15,
+        "total_ha": 9277.48,
+        "iou_with_idecor": 0.8548
+      },
+      {
+        "dnbr_threshold": 0.2,
+        "total_ha": 7887.08,
+        "iou_with_idecor": 0.7292
+      }
+    ]
+  },
+  "firms_viirs_snpp": {
+    "count": 417,
+    "first_detection_utc": "2024-09-02T17:03Z",
+    "last_detection_utc": "2024-09-06T05:05Z",
+    "inside_our_scar": {
+      "count": 333,
+      "share": 0.7986
+    },
+    "within_375m_of_our_scar": {
+      "count": 405,
+      "share": 0.9712
+    },
+    "inside_idecor": {
+      "count": 351,
+      "share": 0.8417
+    },
+    "over_1km_from_our_scar": {
+      "count": 1,
+      "share": 0.0024
+    },
+    "in_aoi": {
+      "count": 416,
+      "within_375m": 0.9736
+    },
+    "per_day": {
+      "2024-09-02": {
+        "count": 269,
+        "over_1km": 0
+      },
+      "2024-09-03": {
+        "count": 140,
+        "over_1km": 1
+      },
+      "2024-09-06": {
+        "count": 8,
+        "over_1km": 0
+      }
+    },
+    "over_1km_by_overpass": {
+      "2024-09-03T04:21Z": [
+        {
+          "lat": -32.13933,
+          "lon": -64.87675,
+          "distance_to_our_scar_m": 1759,
+          "distance_to_idecor_m": 1765,
+          "inside_idecor": false,
+          "scan_km": 0.62,
+          "track_km": 0.71,
+          "confidence": "n",
+          "frp_mw": 2.47,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        }
+      ]
+    }
+  },
+  "neighbouring_idecor_fires": [
+    {
+      "layer_year": 2023,
+      "date": "2023-10-20",
+      "locality": "VILLA YACANTO",
+      "overlap_with_aoi_ha": 82.36,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-11-13",
+      "locality": "ARROYO DE SAN ANTONIO",
+      "overlap_with_aoi_ha": 2.72,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2024,
+      "date": "2024-07-14",
+      "locality": "EL CARRIZAL",
+      "overlap_with_aoi_ha": 4.92,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    }
+  ],
+  "projection": {
+    "idecor_polygon_utm_ha": 10643.3,
+    "idecor_polygon_ellipsoid_ha": 10644.3,
+    "ellipsoid_over_utm": 1.00009,
+    "idecor_attribute_ha": 10644,
+    "attribute_minus_utm_ha": 0.7,
+    "attribute_minus_ellipsoid_ha": -0.3,
+    "our_total_ellipsoid_ha": 10142.8
+  }
+}

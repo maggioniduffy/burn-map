@@ -1,0 +1,207 @@
+{
+  "our_total_ha": 5787.88,
+  "published": {
+    "idecor": {
+      "ha": 6350,
+      "source": "IDECOR, burned area layer 2025",
+      "url": "https://www.idecor.gob.ar",
+      "our_difference_ha": -562.12,
+      "our_difference_percent": -8.85
+    }
+  },
+  "shape_vs_idecor": {
+    "idecor_rasterised_ha": 6341.88,
+    "both_ha": 5777.44,
+    "only_ours_ha": 10.44,
+    "only_idecor_ha": 564.44,
+    "iou": 0.9095,
+    "share_of_ours_in_idecor": 0.9982,
+    "share_of_idecor_in_ours": 0.911
+  },
+  "disagreement": {
+    "only_ours": {
+      "ha": 10.44,
+      "dnbr_percentiles": {
+        "p5": 0.103,
+        "p25": 0.1109,
+        "p50": 0.1262,
+        "p75": 0.1516,
+        "p95": 0.2343
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 10.44,
+      "largest_pieces_ha": [
+        0.4,
+        0.16,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "share_within_40m_of_agreed": 0.9847
+    },
+    "only_idecor": {
+      "ha": 564.44,
+      "dnbr_percentiles": {
+        "p5": 0.0053,
+        "p25": 0.0414,
+        "p50": 0.0652,
+        "p75": 0.0838,
+        "p95": 0.0972
+      },
+      "masked_ha": 0.28,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 1.96,
+      "largest_pieces_ha": [
+        8.12,
+        4.64,
+        4.56,
+        4.36,
+        4.2
+      ],
+      "share_within_40m_of_agreed": 0.9709
+    }
+  },
+  "threshold_sensitivity": {
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
+    "rows": [
+      {
+        "dnbr_threshold": 0.05,
+        "total_ha": 6223.64,
+        "iou_with_idecor": 0.9599
+      },
+      {
+        "dnbr_threshold": 0.08,
+        "total_ha": 5967.68,
+        "iou_with_idecor": 0.9349
+      },
+      {
+        "dnbr_threshold": 0.1,
+        "total_ha": 5787.88,
+        "iou_with_idecor": 0.9095
+      },
+      {
+        "dnbr_threshold": 0.12,
+        "total_ha": 5586.8,
+        "iou_with_idecor": 0.8792
+      },
+      {
+        "dnbr_threshold": 0.15,
+        "total_ha": 5230.44,
+        "iou_with_idecor": 0.8241
+      },
+      {
+        "dnbr_threshold": 0.2,
+        "total_ha": 4460.6,
+        "iou_with_idecor": 0.7032
+      }
+    ]
+  },
+  "firms_viirs_snpp": {
+    "count": 374,
+    "first_detection_utc": "2025-10-10T17:51Z",
+    "last_detection_utc": "2025-10-17T04:56Z",
+    "inside_our_scar": {
+      "count": 299,
+      "share": 0.7995
+    },
+    "within_375m_of_our_scar": {
+      "count": 374,
+      "share": 1.0
+    },
+    "inside_idecor": {
+      "count": 327,
+      "share": 0.8743
+    },
+    "over_1km_from_our_scar": {
+      "count": 0,
+      "share": 0.0
+    },
+    "in_aoi": {
+      "count": 374,
+      "within_375m": 1.0
+    },
+    "per_day": {
+      "2025-10-10": {
+        "count": 27,
+        "over_1km": 0
+      },
+      "2025-10-11": {
+        "count": 153,
+        "over_1km": 0
+      },
+      "2025-10-12": {
+        "count": 60,
+        "over_1km": 0
+      },
+      "2025-10-13": {
+        "count": 6,
+        "over_1km": 0
+      },
+      "2025-10-14": {
+        "count": 87,
+        "over_1km": 0
+      },
+      "2025-10-15": {
+        "count": 40,
+        "over_1km": 0
+      },
+      "2025-10-17": {
+        "count": 1,
+        "over_1km": 0
+      }
+    },
+    "over_1km_by_overpass": {}
+  },
+  "neighbouring_idecor_fires": [
+    {
+      "layer_year": 2022,
+      "date": "2022-10-12",
+      "locality": "MINA CLAVERO",
+      "overlap_with_aoi_ha": 59.72,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-11-19",
+      "locality": "MINA CLAVERO",
+      "overlap_with_aoi_ha": 46.64,
+      "only_ours_inside_it_ha": 0.04,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-01-11",
+      "locality": "MINA CLAVERO",
+      "overlap_with_aoi_ha": 14.76,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2024,
+      "date": "2024-12-16",
+      "locality": "COPINA",
+      "overlap_with_aoi_ha": 0.12,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2026,
+      "date": "2026-08-31",
+      "locality": "COPINA",
+      "overlap_with_aoi_ha": 19.28,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    }
+  ],
+  "projection": {
+    "idecor_polygon_utm_ha": 6345.4,
+    "idecor_polygon_ellipsoid_ha": 6346.3,
+    "ellipsoid_over_utm": 1.00013,
+    "idecor_attribute_ha": 6350,
+    "attribute_minus_utm_ha": 4.6,
+    "attribute_minus_ellipsoid_ha": 3.7,
+    "our_total_ellipsoid_ha": 5788.6
+  }
+}

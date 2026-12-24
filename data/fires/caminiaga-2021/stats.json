@@ -1,0 +1,163 @@
+{
+  "fire": {
+    "slug": "caminiaga-2021",
+    "name": "Caminiaga",
+    "place": "Caminiaga",
+    "department": "Sobremonte",
+    "start_date": "2021-10-01",
+    "image_dates": {
+      "pre": "2021-09-24",
+      "post": "2021-10-14"
+    },
+    "main_cover": {
+      "label": "Shrubland",
+      "percent": 75
+    }
+  },
+  "localities": [
+    {
+      "name": "Caminiaga",
+      "lon": -64.05455,
+      "lat": -30.07
+    },
+    {
+      "name": "San Pedro Norte",
+      "lon": -64.15595,
+      "lat": -30.08875
+    },
+    {
+      "name": "Chu\u00f1a Huasi",
+      "lon": -64.11311,
+      "lat": -29.93511
+    }
+  ],
+  "images": {
+    "pre": [
+      {
+        "id": "S2B_20JLM_20210924_1_L2A",
+        "datetime": "2021-09-24T14:31:07.375000Z",
+        "processing_baseline": "05.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2B_20JLN_20210924_1_L2A",
+        "datetime": "2021-09-24T14:30:52.870000Z",
+        "processing_baseline": "05.00",
+        "boa_offset_already_applied": true
+      }
+    ],
+    "post": [
+      {
+        "id": "S2B_20JLM_20211014_1_L2A",
+        "datetime": "2021-10-14T14:31:10.458000Z",
+        "processing_baseline": "05.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2B_20JLN_20211014_1_L2A",
+        "datetime": "2021-10-14T14:30:55.961000Z",
+        "processing_baseline": "05.00",
+        "boa_offset_already_applied": true
+      }
+    ]
+  },
+  "thresholds": {
+    "low": {
+      "min": 0.1,
+      "max": 0.27
+    },
+    "moderate_low": {
+      "min": 0.27,
+      "max": 0.44
+    },
+    "moderate_high": {
+      "min": 0.44,
+      "max": 0.66
+    },
+    "high": {
+      "min": 0.66,
+      "max": null
+    }
+  },
+  "total_burned_ha": 40594.6,
+  "classes": [
+    {
+      "class": "low",
+      "label": "Low severity",
+      "area_ha": 16428.36,
+      "percent": 40.47
+    },
+    {
+      "class": "moderate_low",
+      "label": "Moderate-low severity",
+      "area_ha": 19668.84,
+      "percent": 48.45
+    },
+    {
+      "class": "moderate_high",
+      "label": "Moderate-high severity",
+      "area_ha": 4464.64,
+      "percent": 11.0
+    },
+    {
+      "class": "high",
+      "label": "High severity",
+      "area_ha": 32.76,
+      "percent": 0.08
+    }
+  ],
+  "aoi_ha": 69258.32,
+  "masked_in_aoi": {
+    "either_date": {
+      "ha": 2.44,
+      "enclosed_in_scar_ha": 2.04,
+      "enclosed_with_dnbr_burned_ha": 1.84
+    },
+    "by_date_and_scl_class": {
+      "pre": {
+        "thin_cirrus": {
+          "ha": 1.12,
+          "enclosed_in_scar_ha": 0.72,
+          "enclosed_with_dnbr_burned_ha": 0.56
+        }
+      },
+      "post": {
+        "thin_cirrus": {
+          "ha": 1.32,
+          "enclosed_in_scar_ha": 1.32,
+          "enclosed_with_dnbr_burned_ha": 1.28
+        }
+      }
+    }
+  },
+  "dropped_small_patches_ha": 52.08,
+  "min_patch_ha": 2.0,
+  "image_coordinates": [
+    [
+      -64.31,
+      -29.8
+    ],
+    [
+      -63.97,
+      -29.8
+    ],
+    [
+      -63.97,
+      -30.17
+    ],
+    [
+      -64.31,
+      -30.17
+    ]
+  ],
+  "limitations": [
+    "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
+    "No field validation: dNBR measures spectral change, not ground-observed damage.",
+    "The images are from 2021-09-24 and 2021-10-14; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth, another fire) also affect dNBR.",
+    "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; the automatic scene classification can mistake burn scars for shadow or water.",
+    "Only IDECOR's official perimeter plus 1.2 km is measured: ground burned farther out is not counted, so agreement with IDECOR is not a fully independent test.",
+    "Burned patches under 2 ha are dropped.",
+    "Unburned islands inside the fire perimeter are not counted as burned area.",
+    "Map polygons are generalised for the web; hectares come from the 20 m raster."
+  ]
+}

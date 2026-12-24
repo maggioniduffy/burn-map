@@ -1,1 +1,1 @@
-"""Burn severity processing for the Capilla del Monte wildfire (Cordoba, Argentina)."""
+"""Burn severity maps for wildfires in Cordoba, Argentina. One file in fires/ per fire."""

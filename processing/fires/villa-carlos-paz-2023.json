@@ -1,0 +1,32 @@
+{
+  "slug": "villa-carlos-paz-2023",
+  "name": "Villa Carlos Paz",
+  "place": "Villa Carlos Paz",
+  "department": "Punilla",
+  "start_date": "2023-10-09",
+  "main_cover": {
+    "label": "Shrubland",
+    "percent": 85
+  },
+  "images": {
+    "pre": [
+      "S2B_20JLL_20231004_0_L2A"
+    ],
+    "post": [
+      "S2B_20JLL_20231014_0_L2A"
+    ]
+  },
+  "idecor": {
+    "year": 2023,
+    "select": {
+      "id": 1
+    }
+  },
+  "published": {
+    "idecor": {
+      "ha": 3714,
+      "source": "IDECOR, burned area layer 2023",
+      "url": "https://www.idecor.gob.ar"
+    }
+  }
+}

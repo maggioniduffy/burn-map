@@ -1,0 +1,187 @@
+{
+  "our_total_ha": 7477.16,
+  "published": {
+    "idecor": {
+      "ha": 7058,
+      "source": "IDECOR, burned area layer 2022",
+      "url": "https://www.idecor.gob.ar",
+      "our_difference_ha": 419.16,
+      "our_difference_percent": 5.94
+    }
+  },
+  "shape_vs_idecor": {
+    "idecor_rasterised_ha": 7050.6,
+    "both_ha": 7026.2,
+    "only_ours_ha": 450.96,
+    "only_idecor_ha": 24.4,
+    "iou": 0.9366,
+    "share_of_ours_in_idecor": 0.9397,
+    "share_of_idecor_in_ours": 0.9965
+  },
+  "disagreement": {
+    "only_ours": {
+      "ha": 450.96,
+      "dnbr_percentiles": {
+        "p5": 0.1056,
+        "p25": 0.131,
+        "p50": 0.1691,
+        "p75": 0.2259,
+        "p95": 0.3197
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 450.96,
+      "largest_pieces_ha": [
+        6.8,
+        5.88,
+        4.76,
+        4.64,
+        4.6
+      ],
+      "share_within_40m_of_agreed": 0.9006
+    },
+    "only_idecor": {
+      "ha": 24.4,
+      "dnbr_percentiles": {
+        "p5": 0.0433,
+        "p25": 0.0656,
+        "p50": 0.0815,
+        "p75": 0.0912,
+        "p95": 0.0993
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 0.8,
+      "largest_pieces_ha": [
+        2.64,
+        0.76,
+        0.72,
+        0.64,
+        0.4
+      ],
+      "share_within_40m_of_agreed": 0.959
+    }
+  },
+  "threshold_sensitivity": {
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
+    "rows": [
+      {
+        "dnbr_threshold": 0.05,
+        "total_ha": 7832.08,
+        "iou_with_idecor": 0.8997
+      },
+      {
+        "dnbr_threshold": 0.08,
+        "total_ha": 7583.6,
+        "iou_with_idecor": 0.9266
+      },
+      {
+        "dnbr_threshold": 0.1,
+        "total_ha": 7477.16,
+        "iou_with_idecor": 0.9366
+      },
+      {
+        "dnbr_threshold": 0.12,
+        "total_ha": 7379.24,
+        "iou_with_idecor": 0.9435
+      },
+      {
+        "dnbr_threshold": 0.15,
+        "total_ha": 7221.36,
+        "iou_with_idecor": 0.9491
+      },
+      {
+        "dnbr_threshold": 0.2,
+        "total_ha": 6898.36,
+        "iou_with_idecor": 0.9364
+      }
+    ]
+  },
+  "firms_viirs_snpp": {
+    "count": 412,
+    "first_detection_utc": "2022-11-26T04:53Z",
+    "last_detection_utc": "2022-11-29T05:37Z",
+    "inside_our_scar": {
+      "count": 333,
+      "share": 0.8083
+    },
+    "within_375m_of_our_scar": {
+      "count": 412,
+      "share": 1.0
+    },
+    "inside_idecor": {
+      "count": 314,
+      "share": 0.7621
+    },
+    "over_1km_from_our_scar": {
+      "count": 0,
+      "share": 0.0
+    },
+    "in_aoi": {
+      "count": 412,
+      "within_375m": 1.0
+    },
+    "per_day": {
+      "2022-11-26": {
+        "count": 183,
+        "over_1km": 0
+      },
+      "2022-11-27": {
+        "count": 192,
+        "over_1km": 0
+      },
+      "2022-11-28": {
+        "count": 34,
+        "over_1km": 0
+      },
+      "2022-11-29": {
+        "count": 3,
+        "over_1km": 0
+      }
+    },
+    "over_1km_by_overpass": {}
+  },
+  "neighbouring_idecor_fires": [
+    {
+      "layer_year": 2021,
+      "date": "2021-08-28",
+      "locality": "AMBUL",
+      "overlap_with_aoi_ha": 3.24,
+      "only_ours_inside_it_ha": 0.16,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-08-21",
+      "locality": "PANAHOLMA",
+      "overlap_with_aoi_ha": 15.68,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-09-04",
+      "locality": "PANAHOLMA",
+      "overlap_with_aoi_ha": 11.08,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2024,
+      "date": "2024-09-06",
+      "locality": "AMBUL",
+      "overlap_with_aoi_ha": 218.96,
+      "only_ours_inside_it_ha": 0.92,
+      "dated_between_the_images": false
+    }
+  ],
+  "projection": {
+    "idecor_polygon_utm_ha": 7059.1,
+    "idecor_polygon_ellipsoid_ha": 7058.3,
+    "ellipsoid_over_utm": 0.999882,
+    "idecor_attribute_ha": 7058,
+    "attribute_minus_utm_ha": -1.1,
+    "attribute_minus_ellipsoid_ha": -0.3,
+    "our_total_ellipsoid_ha": 7476.3
+  }
+}

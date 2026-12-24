@@ -16,15 +16,15 @@ from shapely.geometry import mapping, shape
 from . import config, science
 
 
-def image_corners():
+def image_corners(bbox):
     """Lon/lat corners of the images, in MapLibre order: TL, TR, BR, BL."""
-    west, south, east, north = config.BBOX
+    west, south, east, north = bbox
     return [[west, north], [east, north], [east, south], [west, south]]
 
 
-def write_true_color(path, scene, transform):
+def write_true_color(path, scene, transform, bbox):
     """RGB JPEG in Web Mercator. A lon/lat box is an exact rectangle there, so no wedges."""
-    west, south, east, north = transform_bounds("EPSG:4326", "EPSG:3857", *config.BBOX)
+    west, south, east, north = transform_bounds("EPSG:4326", "EPSG:3857", *bbox)
     ratio = (east - west) / (north - south)
     side = config.IMAGE_MAX_SIDE
     width, height = (side, round(side / ratio)) if ratio >= 1 else (round(side * ratio), side)

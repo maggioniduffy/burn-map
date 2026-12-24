@@ -14,9 +14,9 @@ from . import config, science
 REFLECTANCE_BANDS = ("blue", "green", "red", "nir08", "swir22")
 
 
-def analysis_grid():
+def analysis_grid(bbox):
     """A 20 m grid covering the bbox, aligned to the Sentinel tile grid (multiples of 20 m)."""
-    west, south, east, north = transform_bounds("EPSG:4326", config.CRS, *config.BBOX, densify_pts=101)
+    west, south, east, north = transform_bounds("EPSG:4326", config.CRS, *bbox, densify_pts=101)
     step = config.RESOLUTION
     # One extra ring of pixels so that reprojected images have data right up to their edges.
     west = (np.floor(west / step) - 2) * step
@@ -27,8 +27,8 @@ def analysis_grid():
     return from_origin(west, north, step, step), shape
 
 
-def fetch_items():
-    wanted = [i for ids in config.ITEM_IDS.values() for i in ids]
+def fetch_items(images):
+    wanted = [i for ids in images.values() for i in ids]
     catalog = Client.open(config.STAC_URL)
     search = catalog.search(collections=[config.COLLECTION], ids=wanted)
     items = {item.id: item for item in search.items()}
@@ -48,6 +48,8 @@ def read_on_grid(href, transform, shape):
         if src.crs != rasterio.CRS.from_string(config.CRS):
             raise ValueError(f"unexpected CRS {src.crs} in {href}")
         factor = config.RESOLUTION / src.res[0]  # source pixels per grid pixel
+        if not factor.is_integer() or src.res[0] != src.res[1]:
+            raise ValueError(f"unexpected pixel size {src.res} in {href}")
         col = (transform.c - src.transform.c) / config.RESOLUTION
         row = (src.transform.f - transform.f) / config.RESOLUTION
         if not (col.is_integer() and row.is_integer()):
@@ -68,19 +70,24 @@ def read_on_grid(href, transform, shape):
     return out
 
 
-def load(items, transform, shape):
-    """Return {date: {band: mosaic}}: reflectance bands as float32 (NaN nodata), plus SCL."""
+def load(images, items, transform, shape):
+    """Mosaic the items of each date.
+
+    Returns (scenes, added): scenes is {date: {band: array}} with reflectance bands as float32
+    (NaN nodata) plus SCL, and added is {item id: pixels of the grid that only it could fill}.
+    """
     jobs = [
         (date, item_id, band)
-        for date, ids in config.ITEM_IDS.items()
+        for date, ids in images.items()
         for item_id in ids
         for band in (*REFLECTANCE_BANDS, "scl")
     ]
+    added = {}
     with ThreadPoolExecutor(config.WORKERS) as pool:
         arrays = pool.map(
             lambda job: read_on_grid(items[job[1]].assets[job[2]].href, transform, shape), jobs
         )
-        scenes = {date: {} for date in config.ITEM_IDS}
+        scenes = {date: {} for date in images}
         # pool.map keeps the job order, so "first valid wins" is deterministic.
         for (date, item_id, band), dn in zip(jobs, arrays):
             if band == "scl":
@@ -92,5 +99,8 @@ def load(items, transform, shape):
                 hole = empty(mosaic)
                 mosaic[hole] = values[hole]
             else:
+                hole = True
                 scenes[date][band] = values
-    return scenes
+            if band == "scl":
+                added[item_id] = int((hole & ~empty(values)).sum())
+    return scenes, added

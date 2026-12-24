@@ -1,0 +1,167 @@
+{
+  "our_total_ha": 3747.2,
+  "published": {
+    "idecor": {
+      "ha": 3714,
+      "source": "IDECOR, burned area layer 2023",
+      "url": "https://www.idecor.gob.ar",
+      "our_difference_ha": 33.2,
+      "our_difference_percent": 0.89
+    }
+  },
+  "shape_vs_idecor": {
+    "idecor_rasterised_ha": 3712.0,
+    "both_ha": 3680.12,
+    "only_ours_ha": 67.08,
+    "only_idecor_ha": 31.88,
+    "iou": 0.9738,
+    "share_of_ours_in_idecor": 0.9821,
+    "share_of_idecor_in_ours": 0.9914
+  },
+  "disagreement": {
+    "only_ours": {
+      "ha": 67.08,
+      "dnbr_percentiles": {
+        "p5": 0.1025,
+        "p25": 0.1138,
+        "p50": 0.1335,
+        "p75": 0.169,
+        "p95": 0.2514
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 67.08,
+      "largest_pieces_ha": [
+        2.8,
+        0.92,
+        0.92,
+        0.84,
+        0.76
+      ],
+      "share_within_40m_of_agreed": 0.96
+    },
+    "only_idecor": {
+      "ha": 31.88,
+      "dnbr_percentiles": {
+        "p5": 0.0329,
+        "p25": 0.0644,
+        "p50": 0.0827,
+        "p75": 0.0926,
+        "p95": 0.0987
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 0.28,
+      "largest_pieces_ha": [
+        0.92,
+        0.76,
+        0.68,
+        0.48,
+        0.36
+      ],
+      "share_within_40m_of_agreed": 0.9862
+    }
+  },
+  "threshold_sensitivity": {
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
+    "rows": [
+      {
+        "dnbr_threshold": 0.05,
+        "total_ha": 3875.32,
+        "iou_with_idecor": 0.9559
+      },
+      {
+        "dnbr_threshold": 0.08,
+        "total_ha": 3797.36,
+        "iou_with_idecor": 0.9701
+      },
+      {
+        "dnbr_threshold": 0.1,
+        "total_ha": 3747.2,
+        "iou_with_idecor": 0.9738
+      },
+      {
+        "dnbr_threshold": 0.12,
+        "total_ha": 3690.92,
+        "iou_with_idecor": 0.9715
+      },
+      {
+        "dnbr_threshold": 0.15,
+        "total_ha": 3596.0,
+        "iou_with_idecor": 0.9569
+      },
+      {
+        "dnbr_threshold": 0.2,
+        "total_ha": 3374.28,
+        "iou_with_idecor": 0.9048
+      }
+    ]
+  },
+  "firms_viirs_snpp": {
+    "count": 182,
+    "first_detection_utc": "2023-10-09T18:13Z",
+    "last_detection_utc": "2023-10-11T05:11Z",
+    "inside_our_scar": {
+      "count": 165,
+      "share": 0.9066
+    },
+    "within_375m_of_our_scar": {
+      "count": 182,
+      "share": 1.0
+    },
+    "inside_idecor": {
+      "count": 166,
+      "share": 0.9121
+    },
+    "over_1km_from_our_scar": {
+      "count": 0,
+      "share": 0.0
+    },
+    "in_aoi": {
+      "count": 182,
+      "within_375m": 1.0
+    },
+    "per_day": {
+      "2023-10-09": {
+        "count": 92,
+        "over_1km": 0
+      },
+      "2023-10-10": {
+        "count": 88,
+        "over_1km": 0
+      },
+      "2023-10-11": {
+        "count": 2,
+        "over_1km": 0
+      }
+    },
+    "over_1km_by_overpass": {}
+  },
+  "neighbouring_idecor_fires": [
+    {
+      "layer_year": 2022,
+      "date": "2022-09-07",
+      "locality": "VILLA CARLOS PAZ",
+      "overlap_with_aoi_ha": 0.48,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-08-15",
+      "locality": "TALA HUASI",
+      "overlap_with_aoi_ha": 3.88,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    }
+  ],
+  "projection": {
+    "idecor_polygon_utm_ha": 3713.3,
+    "idecor_polygon_ellipsoid_ha": 3714.3,
+    "ellipsoid_over_utm": 1.00026,
+    "idecor_attribute_ha": 3714,
+    "attribute_minus_utm_ha": 0.7,
+    "attribute_minus_ellipsoid_ha": -0.3,
+    "our_total_ellipsoid_ha": 3748.2
+  }
+}

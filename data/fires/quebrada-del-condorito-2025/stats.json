@@ -1,33 +1,45 @@
 {
   "fire": {
-    "name": "Capilla del Monte wildfire",
-    "start_date": "2024-09-19"
+    "slug": "quebrada-del-condorito-2025",
+    "name": "Quebrada del Condorito",
+    "place": "Quebrada del Condorito",
+    "department": "San Alberto",
+    "start_date": "2025-10-10",
+    "image_dates": {
+      "pre": "2025-10-08",
+      "post": "2025-10-23"
+    },
+    "main_cover": {
+      "label": "Rocky scrub, grass",
+      "percent": 66
+    }
   },
+  "localities": [],
   "images": {
     "pre": [
       {
-        "id": "S2B_20JLL_20240918_0_L2A",
-        "datetime": "2024-09-18T14:31:19.662000Z",
+        "id": "S2C_20HLK_20251008_0_L2A",
+        "datetime": "2025-10-08T14:31:52.182000Z",
         "processing_baseline": "05.11",
         "boa_offset_already_applied": true
       },
       {
-        "id": "S2B_20JLM_20240918_0_L2A",
-        "datetime": "2024-09-18T14:31:05.296000Z",
+        "id": "S2C_20JLL_20251008_0_L2A",
+        "datetime": "2025-10-08T14:31:37.617000Z",
         "processing_baseline": "05.11",
         "boa_offset_already_applied": true
       }
     ],
     "post": [
       {
-        "id": "S2A_20JLL_20241003_0_L2A",
-        "datetime": "2024-10-03T14:31:24.925000Z",
+        "id": "S2B_20HLK_20251023_0_L2A",
+        "datetime": "2025-10-23T14:31:38.099000Z",
         "processing_baseline": "05.11",
         "boa_offset_already_applied": true
       },
       {
-        "id": "S2A_20JLM_20241003_0_L2A",
-        "datetime": "2024-10-03T14:31:10.562000Z",
+        "id": "S2B_20JLL_20251023_0_L2A",
+        "datetime": "2025-10-23T14:31:23.535000Z",
         "processing_baseline": "05.11",
         "boa_offset_already_applied": true
       }
@@ -51,93 +63,93 @@
       "max": null
     }
   },
-  "total_burned_ha": 42115.48,
+  "total_burned_ha": 5787.88,
   "classes": [
     {
       "class": "low",
       "label": "Low severity",
-      "area_ha": 12345.8,
-      "percent": 29.31
+      "area_ha": 2326.12,
+      "percent": 40.19
     },
     {
       "class": "moderate_low",
       "label": "Moderate-low severity",
-      "area_ha": 22229.52,
-      "percent": 52.78
+      "area_ha": 2176.76,
+      "percent": 37.61
     },
     {
       "class": "moderate_high",
       "label": "Moderate-high severity",
-      "area_ha": 7496.68,
-      "percent": 17.8
+      "area_ha": 1203.16,
+      "percent": 20.79
     },
     {
       "class": "high",
       "label": "High severity",
-      "area_ha": 43.48,
-      "percent": 0.1
+      "area_ha": 81.84,
+      "percent": 1.41
     }
   ],
-  "aoi_ha": 73639.68,
+  "aoi_ha": 13822.4,
   "masked_in_aoi": {
     "either_date": {
-      "ha": 68.88,
-      "enclosed_in_scar_ha": 2.92,
-      "enclosed_with_dnbr_burned_ha": 2.56
+      "ha": 135.76,
+      "enclosed_in_scar_ha": 0.28,
+      "enclosed_with_dnbr_burned_ha": 0.28
     },
     "by_date_and_scl_class": {
-      "pre": {
-        "water": {
-          "ha": 58.08,
+      "pre": {},
+      "post": {
+        "cloud_shadow": {
+          "ha": 20.48,
           "enclosed_in_scar_ha": 0.0,
           "enclosed_with_dnbr_burned_ha": 0.0
         },
-        "thin_cirrus": {
-          "ha": 6.0,
-          "enclosed_in_scar_ha": 1.2,
-          "enclosed_with_dnbr_burned_ha": 1.2
-        }
-      },
-      "post": {
         "water": {
-          "ha": 59.76,
-          "enclosed_in_scar_ha": 1.72,
-          "enclosed_with_dnbr_burned_ha": 1.36
+          "ha": 0.28,
+          "enclosed_in_scar_ha": 0.28,
+          "enclosed_with_dnbr_burned_ha": 0.28
         },
-        "thin_cirrus": {
-          "ha": 1.52,
+        "cloud_medium_probability": {
+          "ha": 55.24,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        },
+        "cloud_high_probability": {
+          "ha": 59.76,
           "enclosed_in_scar_ha": 0.0,
           "enclosed_with_dnbr_burned_ha": 0.0
         }
       }
     }
   },
-  "dropped_small_patches_ha": 78.2,
+  "dropped_small_patches_ha": 7.16,
   "min_patch_ha": 2.0,
   "image_coordinates": [
     [
-      -64.68,
-      -30.66
+      -64.83,
+      -31.6
     ],
     [
-      -64.27,
-      -30.66
+      -64.65,
+      -31.6
     ],
     [
-      -64.27,
-      -31.05
+      -64.65,
+      -31.72
     ],
     [
-      -64.68,
-      -31.05
+      -64.83,
+      -31.72
     ]
   ],
   "limitations": [
     "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
     "No field validation: dNBR measures spectral change, not ground-observed damage.",
-    "The images are from 2024-09-18 and 2024-10-03; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth) also affect dNBR.",
+    "The images are from 2025-10-08 and 2025-10-23; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth, another fire) also affect dNBR.",
     "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; the automatic scene classification can mistake burn scars for shadow or water.",
-    "Only the area of interest is measured, and burned patches under 2 ha are dropped.",
+    "Only IDECOR's official perimeter plus 1.2 km is measured: ground burned farther out is not counted, so agreement with IDECOR is not a fully independent test.",
+    "Burned patches under 2 ha are dropped.",
     "Unburned islands inside the fire perimeter are not counted as burned area.",
     "Map polygons are generalised for the web; hectares come from the 20 m raster."
   ]

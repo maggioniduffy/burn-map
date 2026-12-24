@@ -1,0 +1,35 @@
+{
+  "slug": "quebrada-del-condorito-2025",
+  "name": "Quebrada del Condorito",
+  "place": "Quebrada del Condorito",
+  "department": "San Alberto",
+  "start_date": "2025-10-10",
+  "main_cover": {
+    "label": "Rocky scrub, grass",
+    "percent": 66
+  },
+  "images": {
+    "pre": [
+      "S2C_20HLK_20251008_0_L2A",
+      "S2C_20JLL_20251008_0_L2A"
+    ],
+    "post": [
+      "S2B_20HLK_20251023_0_L2A",
+      "S2B_20JLL_20251023_0_L2A"
+    ]
+  },
+  "idecor": {
+    "year": 2025,
+    "select": {
+      "id_sicc": "11892"
+    }
+  },
+  "published": {
+    "idecor": {
+      "ha": 6350,
+      "source": "IDECOR, burned area layer 2025",
+      "url": "https://www.idecor.gob.ar"
+    }
+  },
+  "start_date_note": "The IDECOR 2025 layer says 2024-10-10; FIRMS shows the fire from 2025-10-10 to 2025-10-17."
+}

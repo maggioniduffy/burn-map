@@ -1,0 +1,34 @@
+{
+  "slug": "caminiaga-2021",
+  "name": "Caminiaga",
+  "place": "Caminiaga",
+  "department": "Sobremonte",
+  "start_date": "2021-10-01",
+  "main_cover": {
+    "label": "Shrubland",
+    "percent": 75
+  },
+  "images": {
+    "pre": [
+      "S2B_20JLM_20210924_1_L2A",
+      "S2B_20JLN_20210924_1_L2A"
+    ],
+    "post": [
+      "S2B_20JLM_20211014_1_L2A",
+      "S2B_20JLN_20211014_1_L2A"
+    ]
+  },
+  "idecor": {
+    "year": 2021,
+    "select": {
+      "id_sicc": "21276"
+    }
+  },
+  "published": {
+    "idecor": {
+      "ha": 38927,
+      "source": "IDECOR, burned area layer 2021",
+      "url": "https://www.idecor.gob.ar"
+    }
+  }
+}

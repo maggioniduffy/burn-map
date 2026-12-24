@@ -71,11 +71,11 @@
     }
   },
   "threshold_sensitivity": {
-    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest, which was drawn from it.",
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
     "rows": [
       {
         "dnbr_threshold": 0.05,
-        "total_ha": 43985.64,
+        "total_ha": 43987.08,
         "iou_with_idecor": 0.9445
       },
       {
@@ -106,24 +106,28 @@
     ]
   },
   "firms_viirs_snpp": {
-    "count": 2366,
+    "count": 2364,
     "first_detection_utc": "2024-09-19T04:21Z",
     "last_detection_utc": "2024-10-03T17:21Z",
     "inside_our_scar": {
       "count": 1878,
-      "share": 0.7937
+      "share": 0.7944
     },
     "within_375m_of_our_scar": {
       "count": 2325,
-      "share": 0.9827
+      "share": 0.9835
     },
     "inside_idecor": {
       "count": 1883,
-      "share": 0.7959
+      "share": 0.7965
     },
     "over_1km_from_our_scar": {
-      "count": 14,
-      "share": 0.0059
+      "count": 12,
+      "share": 0.0051
+    },
+    "in_aoi": {
+      "count": 2353,
+      "within_375m": 0.9881
     },
     "per_day": {
       "2024-09-19": {
@@ -135,8 +139,8 @@
         "over_1km": 0
       },
       "2024-09-21": {
-        "count": 354,
-        "over_1km": 2
+        "count": 352,
+        "over_1km": 0
       },
       "2024-09-22": {
         "count": 325,
@@ -180,42 +184,6 @@
       }
     },
     "over_1km_by_overpass": {
-      "2024-09-21T05:23Z": [
-        {
-          "lat": -31.03395,
-          "lon": -64.48477,
-          "distance_to_our_scar_m": 6821,
-          "distance_to_idecor_m": 6809,
-          "inside_idecor": false,
-          "scan_km": 0.39,
-          "track_km": 0.36,
-          "confidence": "n",
-          "frp_mw": 3.42,
-          "dnbr_within_375m": {
-            "share_outside_aoi": 1.0,
-            "median": null,
-            "max": null,
-            "share_at_least_0_10": null
-          }
-        },
-        {
-          "lat": -31.03457,
-          "lon": -64.48073,
-          "distance_to_our_scar_m": 6731,
-          "distance_to_idecor_m": 6747,
-          "inside_idecor": false,
-          "scan_km": 0.39,
-          "track_km": 0.36,
-          "confidence": "n",
-          "frp_mw": 3.42,
-          "dnbr_within_375m": {
-            "share_outside_aoi": 1.0,
-            "median": null,
-            "max": null,
-            "share_at_least_0_10": null
-          }
-        }
-      ],
       "2024-09-23T06:26Z": [
         {
           "lat": -30.80558,
@@ -245,8 +213,8 @@
           "confidence": "n",
           "frp_mw": 1.38,
           "dnbr_within_375m": {
-            "share_outside_aoi": 0.9099,
-            "median": -0.0061,
+            "share_outside_aoi": 0.7955,
+            "median": -0.0079,
             "max": 0.0534,
             "share_at_least_0_10": 0.0
           }
@@ -313,8 +281,8 @@
           "confidence": "n",
           "frp_mw": 3.88,
           "dnbr_within_375m": {
-            "share_outside_aoi": 0.3593,
-            "median": -0.0079,
+            "share_outside_aoi": 0.2396,
+            "median": -0.0084,
             "max": 0.0703,
             "share_at_least_0_10": 0.0
           }
@@ -424,6 +392,152 @@
       ]
     }
   },
+  "neighbouring_idecor_fires": [
+    {
+      "layer_year": 2021,
+      "date": "2021-10-28",
+      "locality": "LA GRANJA",
+      "overlap_with_aoi_ha": 1.56,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-06-13",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 5.92,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-06-18",
+      "locality": "LOS COCOS",
+      "overlap_with_aoi_ha": 76.72,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-07-03",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 8.96,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-08-29",
+      "locality": "CUCHI CORRAL",
+      "overlap_with_aoi_ha": 1.84,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-10-03",
+      "locality": "CUCHI CORRAL",
+      "overlap_with_aoi_ha": 364.88,
+      "only_ours_inside_it_ha": 0.08,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-11-08",
+      "locality": "SAN IGNACIO",
+      "overlap_with_aoi_ha": 3.6,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2022,
+      "date": "2022-11-16",
+      "locality": "QUEBRADA DE LA LUNA",
+      "overlap_with_aoi_ha": 64.92,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-05-01",
+      "locality": "CAPILLA DEL MONTE",
+      "overlap_with_aoi_ha": 64.72,
+      "only_ours_inside_it_ha": 2.48,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-07-22",
+      "locality": "CAPILLA DEL MONTE",
+      "overlap_with_aoi_ha": 597.2,
+      "only_ours_inside_it_ha": 0.8,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-07-22",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 2.68,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-07-29",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 4.04,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-07-31",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 3.28,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-08-12",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 5.64,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-09-11",
+      "locality": "LA CUMBRE",
+      "overlap_with_aoi_ha": 2.76,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2023,
+      "date": "2023-10-16",
+      "locality": "SAN ESTEBAN",
+      "overlap_with_aoi_ha": 1.76,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2024,
+      "date": "2024-07-01",
+      "locality": "LOS COCOS",
+      "overlap_with_aoi_ha": 4.44,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2024,
+      "date": "2024-08-05",
+      "locality": "LA CUMBRE (Cruz Grande - Cruz Chica)",
+      "overlap_with_aoi_ha": 2.68,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    }
+  ],
   "projection": {
     "idecor_polygon_utm_ha": 42033.2,
     "idecor_polygon_ellipsoid_ha": 42046.2,

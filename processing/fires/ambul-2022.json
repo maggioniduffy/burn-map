@@ -1,0 +1,38 @@
+{
+  "slug": "ambul-2022",
+  "name": "Ambul",
+  "place": "Ambul",
+  "department": "San Alberto",
+  "start_date": "2022-11-25",
+  "main_cover": {
+    "label": "Shrubland",
+    "percent": 54
+  },
+  "images": {
+    "pre": [
+      "S2A_20HKK_20221123_0_L2A",
+      "S2A_20HLK_20221123_0_L2A",
+      "S2A_20JKL_20221123_0_L2A",
+      "S2A_20JLL_20221123_1_L2A"
+    ],
+    "post": [
+      "S2A_20HKK_20221203_0_L2A",
+      "S2A_20HLK_20221203_0_L2A",
+      "S2A_20JKL_20221203_0_L2A",
+      "S2A_20JLL_20221203_0_L2A"
+    ]
+  },
+  "idecor": {
+    "year": 2022,
+    "select": {
+      "id": 426
+    }
+  },
+  "published": {
+    "idecor": {
+      "ha": 7058,
+      "source": "IDECOR, burned area layer 2022",
+      "url": "https://www.idecor.gob.ar"
+    }
+  }
+}

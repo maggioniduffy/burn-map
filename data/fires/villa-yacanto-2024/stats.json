@@ -1,0 +1,145 @@
+{
+  "fire": {
+    "slug": "villa-yacanto-2024",
+    "name": "Villa Yacanto",
+    "place": "Villa Yacanto",
+    "department": "Calamuchita",
+    "start_date": "2024-09-02",
+    "image_dates": {
+      "pre": "2024-08-26",
+      "post": "2024-09-20"
+    },
+    "main_cover": {
+      "label": "Shrubland",
+      "percent": 59
+    }
+  },
+  "localities": [],
+  "images": {
+    "pre": [
+      {
+        "id": "S2B_20HLK_20240826_0_L2A",
+        "datetime": "2024-08-26T14:21:43.802000Z",
+        "processing_baseline": "05.11",
+        "boa_offset_already_applied": true
+      }
+    ],
+    "post": [
+      {
+        "id": "S2A_20HLK_20240920_0_L2A",
+        "datetime": "2024-09-20T14:21:43.692000Z",
+        "processing_baseline": "05.11",
+        "boa_offset_already_applied": true
+      }
+    ]
+  },
+  "thresholds": {
+    "low": {
+      "min": 0.1,
+      "max": 0.27
+    },
+    "moderate_low": {
+      "min": 0.27,
+      "max": 0.44
+    },
+    "moderate_high": {
+      "min": 0.44,
+      "max": 0.66
+    },
+    "high": {
+      "min": 0.66,
+      "max": null
+    }
+  },
+  "total_burned_ha": 10141.92,
+  "classes": [
+    {
+      "class": "low",
+      "label": "Low severity",
+      "area_ha": 4487.36,
+      "percent": 44.25
+    },
+    {
+      "class": "moderate_low",
+      "label": "Moderate-low severity",
+      "area_ha": 4426.56,
+      "percent": 43.65
+    },
+    {
+      "class": "moderate_high",
+      "label": "Moderate-high severity",
+      "area_ha": 1088.28,
+      "percent": 10.73
+    },
+    {
+      "class": "high",
+      "label": "High severity",
+      "area_ha": 139.72,
+      "percent": 1.38
+    }
+  ],
+  "aoi_ha": 19695.56,
+  "masked_in_aoi": {
+    "either_date": {
+      "ha": 1.44,
+      "enclosed_in_scar_ha": 0.76,
+      "enclosed_with_dnbr_burned_ha": 0.76
+    },
+    "by_date_and_scl_class": {
+      "pre": {
+        "water": {
+          "ha": 0.6,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        },
+        "thin_cirrus": {
+          "ha": 0.76,
+          "enclosed_in_scar_ha": 0.76,
+          "enclosed_with_dnbr_burned_ha": 0.76
+        }
+      },
+      "post": {
+        "water": {
+          "ha": 0.24,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        },
+        "thin_cirrus": {
+          "ha": 0.04,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        }
+      }
+    }
+  },
+  "dropped_small_patches_ha": 94.92,
+  "min_patch_ha": 2.0,
+  "image_coordinates": [
+    [
+      -64.89,
+      -32.12
+    ],
+    [
+      -64.69,
+      -32.12
+    ],
+    [
+      -64.69,
+      -32.29
+    ],
+    [
+      -64.89,
+      -32.29
+    ]
+  ],
+  "limitations": [
+    "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
+    "No field validation: dNBR measures spectral change, not ground-observed damage.",
+    "The images are from 2024-08-26 and 2024-09-20; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth, another fire) also affect dNBR.",
+    "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; the automatic scene classification can mistake burn scars for shadow or water.",
+    "Only IDECOR's official perimeter plus 1.2 km is measured: ground burned farther out is not counted, so agreement with IDECOR is not a fully independent test.",
+    "Burned patches under 2 ha are dropped.",
+    "Unburned islands inside the fire perimeter are not counted as burned area.",
+    "Map polygons are generalised for the web; hectares come from the 20 m raster."
+  ]
+}

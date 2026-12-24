@@ -1,0 +1,161 @@
+{
+  "fire": {
+    "slug": "villa-carlos-paz-2023",
+    "name": "Villa Carlos Paz",
+    "place": "Villa Carlos Paz",
+    "department": "Punilla",
+    "start_date": "2023-10-09",
+    "image_dates": {
+      "pre": "2023-10-04",
+      "post": "2023-10-14"
+    },
+    "main_cover": {
+      "label": "Shrubland",
+      "percent": 85
+    }
+  },
+  "localities": [
+    {
+      "name": "Villa Carlos Paz",
+      "lon": -64.50794,
+      "lat": -31.42101
+    },
+    {
+      "name": "Mayu Sumaj",
+      "lon": -64.54964,
+      "lat": -31.46602
+    },
+    {
+      "name": "Icho Cruz",
+      "lon": -64.56195,
+      "lat": -31.48711
+    },
+    {
+      "name": "Cabalango",
+      "lon": -64.56402,
+      "lat": -31.40051
+    },
+    {
+      "name": "Estancia Vieja",
+      "lon": -64.5258,
+      "lat": -31.38564
+    }
+  ],
+  "images": {
+    "pre": [
+      {
+        "id": "S2B_20JLL_20231004_0_L2A",
+        "datetime": "2023-10-04T14:31:23.898000Z",
+        "processing_baseline": "05.09",
+        "boa_offset_already_applied": true
+      }
+    ],
+    "post": [
+      {
+        "id": "S2B_20JLL_20231014_0_L2A",
+        "datetime": "2023-10-14T14:31:25.888000Z",
+        "processing_baseline": "05.09",
+        "boa_offset_already_applied": true
+      }
+    ]
+  },
+  "thresholds": {
+    "low": {
+      "min": 0.1,
+      "max": 0.27
+    },
+    "moderate_low": {
+      "min": 0.27,
+      "max": 0.44
+    },
+    "moderate_high": {
+      "min": 0.44,
+      "max": 0.66
+    },
+    "high": {
+      "min": 0.66,
+      "max": null
+    }
+  },
+  "total_burned_ha": 3747.2,
+  "classes": [
+    {
+      "class": "low",
+      "label": "Low severity",
+      "area_ha": 846.8,
+      "percent": 22.6
+    },
+    {
+      "class": "moderate_low",
+      "label": "Moderate-low severity",
+      "area_ha": 2184.0,
+      "percent": 58.28
+    },
+    {
+      "class": "moderate_high",
+      "label": "Moderate-high severity",
+      "area_ha": 714.12,
+      "percent": 19.06
+    },
+    {
+      "class": "high",
+      "label": "High severity",
+      "area_ha": 2.28,
+      "percent": 0.06
+    }
+  ],
+  "aoi_ha": 8209.44,
+  "masked_in_aoi": {
+    "either_date": {
+      "ha": 0.08,
+      "enclosed_in_scar_ha": 0.0,
+      "enclosed_with_dnbr_burned_ha": 0.0
+    },
+    "by_date_and_scl_class": {
+      "pre": {
+        "water": {
+          "ha": 0.04,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        }
+      },
+      "post": {
+        "thin_cirrus": {
+          "ha": 0.04,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        }
+      }
+    }
+  },
+  "dropped_small_patches_ha": 7.2,
+  "min_patch_ha": 2.0,
+  "image_coordinates": [
+    [
+      -64.61,
+      -31.38
+    ],
+    [
+      -64.5,
+      -31.38
+    ],
+    [
+      -64.5,
+      -31.5
+    ],
+    [
+      -64.61,
+      -31.5
+    ]
+  ],
+  "limitations": [
+    "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
+    "No field validation: dNBR measures spectral change, not ground-observed damage.",
+    "The images are from 2023-10-04 and 2023-10-14; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth, another fire) also affect dNBR.",
+    "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; the automatic scene classification can mistake burn scars for shadow or water.",
+    "Only IDECOR's official perimeter plus 1.2 km is measured: ground burned farther out is not counted, so agreement with IDECOR is not a fully independent test.",
+    "Burned patches under 2 ha are dropped.",
+    "Unburned islands inside the fire perimeter are not counted as burned area.",
+    "Map polygons are generalised for the web; hectares come from the 20 m raster."
+  ]
+}

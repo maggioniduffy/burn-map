@@ -10,26 +10,22 @@ os.environ["GDAL_HTTP_MAX_RETRY"] = "3"
 os.environ["GDAL_HTTP_RETRY_DELAY"] = "1"
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
-AOI_PATH = PROJECT_DIR / "processing" / "aoi.geojson"
-DEFAULT_OUT = PROJECT_DIR / "data" / "output"
-
-FIRE_NAME = "Capilla del Monte wildfire"
-FIRE_START = "2024-09-19"
+FIRES_DIR = PROJECT_DIR / "processing" / "fires"
+DATA_DIR = PROJECT_DIR / "data"
+OUTPUT_DIR = DATA_DIR / "fires"
+REFERENCE_DIR = DATA_DIR / "reference"
 
 STAC_URL = "https://earth-search.aws.element84.com/v1"
 COLLECTION = "sentinel-2-l2a"
 
-# Two MGRS tiles per date. Order matters: the first valid pixel wins in the mosaic.
-ITEM_IDS = {
-    "pre": ("S2B_20JLL_20240918_0_L2A", "S2B_20JLM_20240918_0_L2A"),
-    "post": ("S2A_20JLL_20241003_0_L2A", "S2A_20JLM_20241003_0_L2A"),
-}
-
-BBOX = (-64.68, -31.05, -64.27, -30.66)  # lon/lat: west, south, east, north
-CRS = "EPSG:32720"  # UTM 20S, the native projection of both tiles
+CRS = "EPSG:32720"  # UTM 20S, the native projection of every tile used here
 RESOLUTION = 20  # metres: native size of B8A, B12 and SCL, so they are never resampled
 PIXEL_HA = RESOLUTION * RESOLUTION / 10_000
-WORKERS = 8
+WORKERS = 8  # parallel band reads per fire
+FIRE_WORKERS = 3  # fires processed at once with --all
+
+# Area of interest, the same rule for every fire: official perimeter, holes filled, buffered.
+AOI_BUFFER_M = 1200
 
 # Scene Classification Layer values that make a pixel unusable on either date.
 MASKED_SCL = {
@@ -52,7 +48,7 @@ CLASSES = (
     ("high", "High severity", 0.66, None),
 )
 
-# Minimum mapping unit used by IDECOR for the 2024 fires: 2 ha = 50 pixels.
+# Minimum mapping unit used by IDECOR for the 2024 fires, applied to every fire: 2 ha = 50 pixels.
 MIN_PATCH_PIXELS = 50
 
 # True color display: the same linear stretch plus gamma on both dates, so that
@@ -68,15 +64,3 @@ JPEG_QUALITY = 85
 VECTOR_MIN_PIXELS = 4
 SIMPLIFY_TOLERANCE_M = 30
 MAX_GEOJSON_BYTES = 5_000_000
-
-LIMITATIONS = (
-    "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
-    "No field validation: dNBR measures spectral change, not ground-observed damage.",
-    "The images are from 2024-09-18 and 2024-10-03; changes unrelated to the fire between "
-    "those dates (harvest, ploughing, leaf growth) also affect dNBR.",
-    "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; "
-    "the automatic scene classification can mistake burn scars for shadow or water.",
-    "Only the area of interest is measured, and burned patches under 2 ha are dropped.",
-    "Unburned islands inside the fire perimeter are not counted as burned area.",
-    "Map polygons are generalised for the web; hectares come from the 20 m raster.",
-)

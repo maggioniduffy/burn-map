@@ -1,0 +1,165 @@
+{
+  "fire": {
+    "slug": "ambul-2022",
+    "name": "Ambul",
+    "place": "Ambul",
+    "department": "San Alberto",
+    "start_date": "2022-11-25",
+    "image_dates": {
+      "pre": "2022-11-23",
+      "post": "2022-12-03"
+    },
+    "main_cover": {
+      "label": "Shrubland",
+      "percent": 54
+    }
+  },
+  "localities": [
+    {
+      "name": "Ambul",
+      "lon": -65.05665,
+      "lat": -31.48968
+    }
+  ],
+  "images": {
+    "pre": [
+      {
+        "id": "S2A_20HKK_20221123_0_L2A",
+        "datetime": "2022-11-23T14:31:41.373000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20HLK_20221123_0_L2A",
+        "datetime": "2022-11-23T14:31:37.754000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20JKL_20221123_0_L2A",
+        "datetime": "2022-11-23T14:31:26.691000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20JLL_20221123_1_L2A",
+        "datetime": "2022-11-23T14:31:23.195000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      }
+    ],
+    "post": [
+      {
+        "id": "S2A_20HKK_20221203_0_L2A",
+        "datetime": "2022-12-03T14:31:42.189000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20HLK_20221203_0_L2A",
+        "datetime": "2022-12-03T14:31:38.570000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20JKL_20221203_0_L2A",
+        "datetime": "2022-12-03T14:31:27.515000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20JLL_20221203_0_L2A",
+        "datetime": "2022-12-03T14:31:24.003000Z",
+        "processing_baseline": "04.00",
+        "boa_offset_already_applied": true
+      }
+    ]
+  },
+  "thresholds": {
+    "low": {
+      "min": 0.1,
+      "max": 0.27
+    },
+    "moderate_low": {
+      "min": 0.27,
+      "max": 0.44
+    },
+    "moderate_high": {
+      "min": 0.44,
+      "max": 0.66
+    },
+    "high": {
+      "min": 0.66,
+      "max": null
+    }
+  },
+  "total_burned_ha": 7477.16,
+  "classes": [
+    {
+      "class": "low",
+      "label": "Low severity",
+      "area_ha": 1075.6,
+      "percent": 14.39
+    },
+    {
+      "class": "moderate_low",
+      "label": "Moderate-low severity",
+      "area_ha": 1853.04,
+      "percent": 24.78
+    },
+    {
+      "class": "moderate_high",
+      "label": "Moderate-high severity",
+      "area_ha": 3478.0,
+      "percent": 46.51
+    },
+    {
+      "class": "high",
+      "label": "High severity",
+      "area_ha": 1070.52,
+      "percent": 14.32
+    }
+  ],
+  "aoi_ha": 15177.68,
+  "masked_in_aoi": {
+    "either_date": {
+      "ha": 0.0,
+      "enclosed_in_scar_ha": 0.0,
+      "enclosed_with_dnbr_burned_ha": 0.0
+    },
+    "by_date_and_scl_class": {
+      "pre": {},
+      "post": {}
+    }
+  },
+  "dropped_small_patches_ha": 13.28,
+  "min_patch_ha": 2.0,
+  "image_coordinates": [
+    [
+      -65.11,
+      -31.47
+    ],
+    [
+      -64.95,
+      -31.47
+    ],
+    [
+      -64.95,
+      -31.62
+    ],
+    [
+      -65.11,
+      -31.62
+    ]
+  ],
+  "limitations": [
+    "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
+    "No field validation: dNBR measures spectral change, not ground-observed damage.",
+    "The images are from 2022-11-23 and 2022-12-03; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth, another fire) also affect dNBR.",
+    "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; the automatic scene classification can mistake burn scars for shadow or water.",
+    "Only IDECOR's official perimeter plus 1.2 km is measured: ground burned farther out is not counted, so agreement with IDECOR is not a fully independent test.",
+    "Burned patches under 2 ha are dropped.",
+    "Unburned islands inside the fire perimeter are not counted as burned area.",
+    "Map polygons are generalised for the web; hectares come from the 20 m raster."
+  ]
+}

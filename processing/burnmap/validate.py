@@ -1,12 +1,10 @@
-"""Compare the burn map with IDECOR's perimeter and FIRMS hotspots: python -m burnmap.validate"""
+"""Compare a burn map with IDECOR's perimeter and FIRMS hotspots: python -m burnmap.validate <slug> | --all"""
 
 import argparse
 import csv
-import io
 import json
-import urllib.parse
-import urllib.request
 import warnings
+from concurrent.futures import ProcessPoolExecutor
 
 import geopandas as gpd
 import numpy as np
@@ -16,46 +14,10 @@ import shapely
 from rasterio.features import rasterize
 from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject, transform_bounds
-from shapely.geometry import mapping
 
-from . import agreement, config, science
-from .__main__ import aoi_mask
+from . import agreement, config, fires, reference, science
+from .__main__ import mask_of
 from .sources import analysis_grid
-
-REFERENCE_DIR = config.PROJECT_DIR / "data" / "reference"
-PERIMETER_PATH = REFERENCE_DIR / "idecor_perimeter.geojson"
-HOTSPOTS_PATH = REFERENCE_DIR / "firms_viirs_snpp.csv"
-MAP_PATH = config.PROJECT_DIR / "docs" / "validation-map.jpg"
-
-WFS_URL = "https://idecor-ws.mapascordoba.gob.ar/geoserver/idecor/wfs"
-WFS_QUERY = {
-    "service": "WFS",
-    "version": "2.0.0",
-    "request": "GetFeature",
-    "typeNames": "idecor:area_quemada_2024",
-    "outputFormat": "application/json",
-    "srsName": config.CRS,
-    "CQL_FILTER": "id_sicc='5465'",  # sitio_referencia "Capilla del Monte", 2024-09-19
-}
-FIRMS_URL = ("https://firms.modaps.eosdis.nasa.gov/data/country/viirs-snpp/2024/"
-             "viirs-snpp_2024_Argentina.csv")
-HOTSPOT_DATES = ("2024-09-18", "2024-10-03")  # the two image dates
-
-PUBLISHED = {
-    "idecor": {
-        "ha": 42046,
-        "source": "IDECOR, annual report 2024",
-        "url": "https://obs-idecor-mapas-docs.obs.sa-argentina-1.myhuaweicloud.com/m505/"
-               "informe_anual_de_areas_afectadas_por_incendios_forestales_2024.pdf",
-    },
-    "conae": {
-        "ha": 42030,
-        "as_of": "2024-10-03",
-        "source": "CONAE",
-        "url": "https://www.argentina.gob.ar/noticias/"
-               "monitoreo-satelital-de-los-incendios-en-cordoba-y-san-luis",
-    },
-}
 
 THRESHOLDS = (0.05, 0.08, 0.10, 0.12, 0.15, 0.20)
 PERCENTILES = (5, 25, 50, 75, 95)
@@ -67,48 +29,10 @@ MAP_MAX_SIDE = 2000
 MAP_COLOURS = ((230, 180, 70), (50, 170, 255), (255, 70, 160), (255, 255, 255))
 
 
-def download(url):
-    with urllib.request.urlopen(url, timeout=50) as response:
-        return response.read()
-
-
-def refresh():
-    """Re-download both reference files."""
-    REFERENCE_DIR.mkdir(parents=True, exist_ok=True)
-
-    collection = json.loads(download(WFS_URL + "?" + urllib.parse.urlencode(WFS_QUERY)))
-    if len(collection["features"]) != 1:
-        raise RuntimeError(f"expected one IDECOR feature, got {len(collection['features'])}")
-    frame = gpd.GeoDataFrame.from_features(collection["features"], crs=config.CRS).to_crs("EPSG:4326")
-    geometry = mapping(frame.geometry.iloc[0])
-    geometry["coordinates"] = _rounded(geometry["coordinates"])
-    feature = {"type": "Feature", "properties": collection["features"][0]["properties"],
-               "geometry": geometry}
-    PERIMETER_PATH.write_text(json.dumps({"type": "FeatureCollection", "features": [feature]},
-                                         ensure_ascii=False, separators=(",", ":")) + "\n",
-                              encoding="utf-8")
-
-    lines = download(FIRMS_URL).decode("utf-8").splitlines()
-    west, south, east, north = config.BBOX
-    kept = [lines[0]]
-    for line, row in zip(lines[1:], csv.DictReader(io.StringIO("\n".join(lines)))):
-        if (HOTSPOT_DATES[0] <= row["acq_date"] <= HOTSPOT_DATES[1]
-                and west <= float(row["longitude"]) <= east
-                and south <= float(row["latitude"]) <= north):
-            kept.append(line)
-    HOTSPOTS_PATH.write_text("\n".join(kept) + "\n", encoding="utf-8")
-
-
-def _rounded(coordinates):
-    if isinstance(coordinates, (int, float)):
-        return round(coordinates, 6)
-    return [_rounded(c) for c in coordinates]
-
-
-def load_dnbr(transform, shape):
-    """data/output/dnbr.tif placed on the full analysis grid (NaN outside its window)."""
+def load_dnbr(path, transform, shape):
+    """A fire's dnbr.tif placed on the full analysis grid (NaN outside its window)."""
     full = np.full(shape, np.nan, dtype="float32")
-    with rasterio.open(config.DEFAULT_OUT / "dnbr.tif") as src:
+    with rasterio.open(path) as src:
         col = round((src.transform.c - transform.c) / config.RESOLUTION)
         row = round((transform.f - src.transform.f) / config.RESOLUTION)
         full[row:row + src.height, col:col + src.width] = src.read(1)
@@ -169,9 +93,9 @@ def dnbr_around(x, y, dnbr, inside, transform, radius):
     }
 
 
-def hotspot_report(ours, perimeter, dnbr, inside, transform):
+def hotspot_report(path, ours, perimeter, dnbr, inside, transform):
     """Figures for the FIRMS points, plus the UTM positions of those far from our scar."""
-    with HOTSPOTS_PATH.open(newline="", encoding="utf-8") as handle:
+    with path.open(newline="", encoding="utf-8") as handle:
         rows = sorted(csv.DictReader(handle),
                       key=lambda r: (r["acq_date"], int(r["acq_time"]), r["latitude"], r["longitude"]))
     to_utm = pyproj.Transformer.from_crs("EPSG:4326", config.CRS, always_xy=True)
@@ -179,6 +103,11 @@ def hotspot_report(ours, perimeter, dnbr, inside, transform):
                               [float(r["latitude"]) for r in rows])
     distance = agreement.distance_to_area(xs, ys, ours, transform)
     in_idecor = shapely.contains_xy(perimeter, xs, ys)
+    cols = np.floor((np.asarray(xs) - transform.c) / transform.a).astype(int)
+    lines = np.floor((np.asarray(ys) - transform.f) / transform.e).astype(int)
+    on_grid = (lines >= 0) & (lines < inside.shape[0]) & (cols >= 0) & (cols < inside.shape[1])
+    in_aoi = np.zeros(len(rows), dtype=bool)
+    in_aoi[on_grid] = inside[lines[on_grid], cols[on_grid]]
 
     def utc(row):
         return f"{row['acq_date']}T{int(row['acq_time']) // 100:02d}:{int(row['acq_time']) % 100:02d}Z"
@@ -217,6 +146,11 @@ def hotspot_report(ours, perimeter, dnbr, inside, transform):
         "within_375m_of_our_scar": figures(distance <= VIIRS_M),
         "inside_idecor": figures(in_idecor),
         "over_1km_from_our_scar": figures(distance > FAR_M),
+        # The image box is large and can hold other fires; the AOI is the fire being mapped.
+        "in_aoi": {
+            "count": int(in_aoi.sum()),
+            "within_375m": _share(float((distance[in_aoi] <= VIIRS_M).mean())) if in_aoi.any() else None,
+        },
         "per_day": per_day,
         "over_1km_by_overpass": far,
     }
@@ -239,12 +173,12 @@ def projection_report(perimeter_lonlat, perimeter_utm, total_ha, attribute_ha):
     }
 
 
-def write_map(path, ours, idecor, far_xy, transform):
+def write_map(path, photo_path, bbox, ours, idecor, far_xy, transform):
     """Agreement map over the darkened, greyed post-fire image (Web Mercator)."""
-    west, south, east, north = transform_bounds("EPSG:4326", "EPSG:3857", *config.BBOX)
+    west, south, east, north = transform_bounds("EPSG:4326", "EPSG:3857", *bbox)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", rasterio.errors.NotGeoreferencedWarning)
-        with rasterio.open(config.DEFAULT_OUT / "post_true_color.jpg") as src:
+        with rasterio.open(photo_path) as src:
             scale = min(1.0, MAP_MAX_SIDE / max(src.width, src.height))
             width, height = round(src.width * scale), round(src.height * scale)
             photo = src.read(out_shape=(3, height, width), resampling=Resampling.average)
@@ -284,29 +218,50 @@ def write_map(path, ours, idecor, far_xy, transform):
             dst.write(np.round(rgb).astype("uint8"))
 
 
-def main():
-    parser = argparse.ArgumentParser(prog="python -m burnmap.validate", description=__doc__)
-    parser.add_argument("--refresh", action="store_true", help="re-download the reference files")
-    if parser.parse_args().refresh:
-        refresh()
+def neighbour_report(path, ours, idecor, inside, transform, dates):
+    """Other IDECOR fires overlapping the AOI, and how much of what only we mapped they explain."""
+    collection = json.loads(path.read_text(encoding="utf-8"))["features"]
+    if not collection:
+        return []
+    frame = gpd.GeoDataFrame.from_features(collection, crs="EPSG:4326").to_crs(config.CRS)
+    report = []
+    for row in frame.itertuples():
+        overlap = mask_of(row.geometry, transform, inside.shape) & inside
+        if not overlap.any():
+            continue
+        report.append({
+            "layer_year": int(row.layer_year),
+            "date": row.date,
+            "locality": row.locality,
+            "overlap_with_aoi_ha": science.area_ha(overlap.sum()),
+            "only_ours_inside_it_ha": science.area_ha((overlap & ours & ~idecor).sum()),
+            "dated_between_the_images": bool(dates["pre"] <= row.date <= dates["post"]),
+        })
+    return report
 
-    transform, shape = analysis_grid()
-    dnbr = load_dnbr(transform, shape)
-    inside = aoi_mask(transform, shape)
-    stats = json.loads((config.DEFAULT_OUT / "stats.json").read_text())
+
+def run(fire):
+    """Validate one processed fire and return a printable summary."""
+    out = fire.out_dir
+    perimeter = fire.perimeter()
+    aoi = fires.aoi_from_perimeter(perimeter)
+    bbox = fires.bbox_from_aoi(aoi)
+    transform, shape = analysis_grid(bbox)
+    dnbr = load_dnbr(out / "dnbr.tif", transform, shape)
+    inside = mask_of(aoi, transform, shape)
+    stats = json.loads((out / "stats.json").read_text())
     total = stats["total_burned_ha"]
 
-    reference = gpd.read_file(PERIMETER_PATH)
-    lonlat = reference.geometry.iloc[0]
-    perimeter = reference.to_crs(config.CRS).geometry.iloc[0]
-    idecor = rasterize([perimeter], out_shape=shape, transform=transform, dtype="uint8").astype(bool)
+    frame = gpd.read_file(fire.perimeter_path)
+    lonlat = frame.geometry.iloc[0]
+    idecor = mask_of(perimeter, transform, shape)
 
     ours = burned_at(dnbr, config.CLASSES[0][2])
     if science.area_ha(ours.sum()) != total:
         raise RuntimeError(f"burned mask is {science.area_ha(ours.sum())} ha, stats.json says {total}")
 
     agreed = ours & idecor
-    hotspots, far_xy = hotspot_report(ours, perimeter, dnbr, inside, transform)
+    hotspots, far_xy = hotspot_report(fire.hotspots_path, ours, perimeter, dnbr, inside, transform)
 
     sensitivity = []
     for threshold in THRESHOLDS:
@@ -321,7 +276,7 @@ def main():
         name: {**entry,
                "our_difference_ha": round(total - entry["ha"], 2),
                "our_difference_percent": round(100 * (total - entry["ha"]) / entry["ha"], 2)}
-        for name, entry in PUBLISHED.items()
+        for name, entry in fire.published.items()
     }
     report = {
         "our_total_ha": total,
@@ -336,24 +291,47 @@ def main():
         },
         "threshold_sensitivity": {
             "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. "
-                    "dNBR exists only inside the area of interest, which was drawn from it.",
+                    "dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
             "rows": sensitivity,
         },
         "firms_viirs_snpp": hotspots,
+        "neighbouring_idecor_fires": neighbour_report(
+            fire.neighbours_path, ours, idecor, inside, transform, fire.image_dates),
         "projection": projection_report(lonlat, perimeter, total,
-                                        int(reference["area_deteccion"].iloc[0])),
+                                        round(frame["area_deteccion"].iloc[0])),
     }
-    out = config.DEFAULT_OUT / "validation.json"
-    out.write_text(json.dumps(report, indent=2) + "\n")
-    write_map(MAP_PATH, ours, idecor, far_xy, transform)
+    (out / "validation.json").write_text(json.dumps(report, indent=2) + "\n")
+    write_map(out / "agreement.jpg", out / "post_true_color.jpg", bbox, ours, idecor, far_xy, transform)
 
     shape_figures = report["shape_vs_idecor"]
-    print(f"Ours {total:,.2f} ha; " + "; ".join(
+    in_aoi = hotspots["in_aoi"]
+    return (f"{fire.slug}: ours {total:,.2f} ha; " + "; ".join(
         f"{n.upper()} {e['ha']:,} ha ({e['our_difference_percent']:+.2f} %)"
-        for n, e in published.items()))
-    print(f"IoU with IDECOR {shape_figures['iou']:.4f}; hotspots within {VIIRS_M} m "
-          f"{hotspots['within_375m_of_our_scar']['share']:.2%} of {hotspots['count']}")
-    print(f"Written {out} and {MAP_PATH}")
+        for n, e in published.items())
+        + f"; IoU {shape_figures['iou']:.4f}; in AOI {in_aoi['count']} hotspots, "
+          f"{in_aoi['within_375m']:.2%} within {VIIRS_M} m")
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="python -m burnmap.validate", description=__doc__)
+    parser.add_argument("slug", nargs="?", help="a fire in processing/fires")
+    parser.add_argument("--all", action="store_true", help="every fire")
+    parser.add_argument("--refresh", action="store_true", help="re-download the reference files first")
+    args = parser.parse_args()
+    selected = fires.select(parser, args.slug, args.all)
+    if args.refresh:
+        for fire in selected:
+            reference.refresh(fire)
+    ready = [f for f in selected if (f.out_dir / "stats.json").exists()]
+    for fire in selected:
+        if fire not in ready:
+            print(f"{fire.slug}: not processed yet (python -m burnmap {fire.slug}); not validated")
+    if len(ready) > 1:
+        with ProcessPoolExecutor(config.FIRE_WORKERS) as pool:
+            for line in pool.map(run, ready):
+                print(line, flush=True)
+    elif ready:
+        print(run(ready[0]))
 
 
 if __name__ == "__main__":

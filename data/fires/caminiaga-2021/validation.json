@@ -1,0 +1,199 @@
+{
+  "our_total_ha": 40594.6,
+  "published": {
+    "idecor": {
+      "ha": 38927,
+      "source": "IDECOR, burned area layer 2021",
+      "url": "https://www.idecor.gob.ar",
+      "our_difference_ha": 1667.6,
+      "our_difference_percent": 4.28
+    }
+  },
+  "shape_vs_idecor": {
+    "idecor_rasterised_ha": 38857.56,
+    "both_ha": 38543.16,
+    "only_ours_ha": 2051.44,
+    "only_idecor_ha": 314.4,
+    "iou": 0.9422,
+    "share_of_ours_in_idecor": 0.9495,
+    "share_of_idecor_in_ours": 0.9919
+  },
+  "disagreement": {
+    "only_ours": {
+      "ha": 2051.44,
+      "dnbr_percentiles": {
+        "p5": 0.1033,
+        "p25": 0.1171,
+        "p50": 0.1372,
+        "p75": 0.1662,
+        "p95": 0.2247
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 2051.44,
+      "largest_pieces_ha": [
+        30.56,
+        23.96,
+        14.12,
+        13.08,
+        11.76
+      ],
+      "share_within_40m_of_agreed": 0.8645
+    },
+    "only_idecor": {
+      "ha": 314.4,
+      "dnbr_percentiles": {
+        "p5": 0.0269,
+        "p25": 0.0679,
+        "p50": 0.0841,
+        "p75": 0.0938,
+        "p95": 0.0996
+      },
+      "masked_ha": 1.76,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 11.48,
+      "largest_pieces_ha": [
+        7.84,
+        2.92,
+        1.68,
+        1.32,
+        1.28
+      ],
+      "share_within_40m_of_agreed": 0.923
+    }
+  },
+  "threshold_sensitivity": {
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest (official perimeter plus 1.2 km).",
+    "rows": [
+      {
+        "dnbr_threshold": 0.05,
+        "total_ha": 42729.16,
+        "iou_with_idecor": 0.9076
+      },
+      {
+        "dnbr_threshold": 0.08,
+        "total_ha": 41430.68,
+        "iou_with_idecor": 0.9314
+      },
+      {
+        "dnbr_threshold": 0.1,
+        "total_ha": 40594.6,
+        "iou_with_idecor": 0.9422
+      },
+      {
+        "dnbr_threshold": 0.12,
+        "total_ha": 39624.92,
+        "iou_with_idecor": 0.9477
+      },
+      {
+        "dnbr_threshold": 0.15,
+        "total_ha": 37788.96,
+        "iou_with_idecor": 0.9359
+      },
+      {
+        "dnbr_threshold": 0.2,
+        "total_ha": 33143.96,
+        "iou_with_idecor": 0.8443
+      }
+    ]
+  },
+  "firms_viirs_snpp": {
+    "count": 1235,
+    "first_detection_utc": "2021-10-01T17:10Z",
+    "last_detection_utc": "2021-10-07T18:38Z",
+    "inside_our_scar": {
+      "count": 1033,
+      "share": 0.8364
+    },
+    "within_375m_of_our_scar": {
+      "count": 1235,
+      "share": 1.0
+    },
+    "inside_idecor": {
+      "count": 1008,
+      "share": 0.8162
+    },
+    "over_1km_from_our_scar": {
+      "count": 0,
+      "share": 0.0
+    },
+    "in_aoi": {
+      "count": 1235,
+      "within_375m": 1.0
+    },
+    "per_day": {
+      "2021-10-01": {
+        "count": 116,
+        "over_1km": 0
+      },
+      "2021-10-02": {
+        "count": 533,
+        "over_1km": 0
+      },
+      "2021-10-03": {
+        "count": 40,
+        "over_1km": 0
+      },
+      "2021-10-04": {
+        "count": 96,
+        "over_1km": 0
+      },
+      "2021-10-05": {
+        "count": 242,
+        "over_1km": 0
+      },
+      "2021-10-06": {
+        "count": 150,
+        "over_1km": 0
+      },
+      "2021-10-07": {
+        "count": 58,
+        "over_1km": 0
+      }
+    },
+    "over_1km_by_overpass": {}
+  },
+  "neighbouring_idecor_fires": [
+    {
+      "layer_year": 2021,
+      "date": "2021-02-18",
+      "locality": "CAMINIAGA",
+      "overlap_with_aoi_ha": 107.8,
+      "only_ours_inside_it_ha": 4.68,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2021,
+      "date": "2021-08-10",
+      "locality": "Chu\u00f1a Huasi",
+      "overlap_with_aoi_ha": 2.88,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2024,
+      "date": "2024-09-24",
+      "locality": "CAMINIAGA",
+      "overlap_with_aoi_ha": 170.08,
+      "only_ours_inside_it_ha": 1.8,
+      "dated_between_the_images": false
+    },
+    {
+      "layer_year": 2025,
+      "date": "2025-10-26",
+      "locality": "Chu\u00f1a Huasi",
+      "overlap_with_aoi_ha": 25.32,
+      "only_ours_inside_it_ha": 0.0,
+      "dated_between_the_images": false
+    }
+  ],
+  "projection": {
+    "idecor_polygon_utm_ha": 38895.8,
+    "idecor_polygon_ellipsoid_ha": 38915.9,
+    "ellipsoid_over_utm": 1.000517,
+    "idecor_attribute_ha": 38927,
+    "attribute_minus_utm_ha": 31.2,
+    "attribute_minus_ellipsoid_ha": 11.1,
+    "our_total_ellipsoid_ha": 40615.6
+  }
+}

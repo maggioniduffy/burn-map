@@ -1,0 +1,40 @@
+{
+  "slug": "capilla-del-monte-2024",
+  "name": "Capilla del Monte",
+  "place": "Capilla del Monte",
+  "department": "Punilla",
+  "start_date": "2024-09-19",
+  "main_cover": {
+    "label": "Shrubland",
+    "percent": 38
+  },
+  "images": {
+    "pre": [
+      "S2B_20JLL_20240918_0_L2A",
+      "S2B_20JLM_20240918_0_L2A"
+    ],
+    "post": [
+      "S2A_20JLL_20241003_0_L2A",
+      "S2A_20JLM_20241003_0_L2A"
+    ]
+  },
+  "idecor": {
+    "year": 2024,
+    "select": {
+      "id_sicc": "5465"
+    }
+  },
+  "published": {
+    "idecor": {
+      "ha": 42046,
+      "source": "IDECOR, annual report 2024",
+      "url": "https://obs-idecor-mapas-docs.obs.sa-argentina-1.myhuaweicloud.com/m505/informe_anual_de_areas_afectadas_por_incendios_forestales_2024.pdf"
+    },
+    "conae": {
+      "ha": 42030,
+      "as_of": "2024-10-03",
+      "source": "CONAE",
+      "url": "https://www.argentina.gob.ar/noticias/monitoreo-satelital-de-los-incendios-en-cordoba-y-san-luis"
+    }
+  }
+}
