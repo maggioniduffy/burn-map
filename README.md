@@ -7,5 +7,7 @@ mapped from Sentinel-2 imagery.
 
 - [`processing/`](processing/README.md): Python script that produces the images, dNBR, severity and statistics.
 - `data/output/`: its results.
+- [`docs/validation.md`](docs/validation.md): comparison with the official perimeter and NASA fire detections.
+- [`data/reference/`](data/reference/README.md): third-party data used for that comparison, under its own licences.
 
 Contains modified Copernicus Sentinel data 2024.

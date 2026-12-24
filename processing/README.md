@@ -27,6 +27,18 @@ cd processing
 Always show hectares from `stats.json`. The GeoJSON shapes are generalised, so measuring
 them gives different areas (for the tiny high severity class, about 24% less).
 
+## Validation
+
+```bash
+cd processing
+../.venv/bin/python -m burnmap.validate             # reads data/reference, offline
+../.venv/bin/python -m burnmap.validate --refresh   # downloads the reference files again
+```
+
+It compares `data/output` with IDECOR's official perimeter and NASA FIRMS hotspots, and writes
+`data/output/validation.json` and `docs/validation-map.jpg`. Results are explained in
+[`docs/validation.md`](../docs/validation.md).
+
 ## Method
 
 1. NBR = (B8A - B12) / (B8A + B12), at the native 20 m.

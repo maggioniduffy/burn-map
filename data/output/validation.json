@@ -1,0 +1,436 @@
+{
+  "our_total_ha": 42115.48,
+  "published": {
+    "idecor": {
+      "ha": 42046,
+      "source": "IDECOR, annual report 2024",
+      "url": "https://obs-idecor-mapas-docs.obs.sa-argentina-1.myhuaweicloud.com/m505/informe_anual_de_areas_afectadas_por_incendios_forestales_2024.pdf",
+      "our_difference_ha": 69.48,
+      "our_difference_percent": 0.17
+    },
+    "conae": {
+      "ha": 42030,
+      "as_of": "2024-10-03",
+      "source": "CONAE",
+      "url": "https://www.argentina.gob.ar/noticias/monitoreo-satelital-de-los-incendios-en-cordoba-y-san-luis",
+      "our_difference_ha": 85.48,
+      "our_difference_percent": 0.2
+    }
+  },
+  "shape_vs_idecor": {
+    "idecor_rasterised_ha": 41996.96,
+    "both_ha": 41119.12,
+    "only_ours_ha": 996.36,
+    "only_idecor_ha": 877.84,
+    "iou": 0.9564,
+    "share_of_ours_in_idecor": 0.9763,
+    "share_of_idecor_in_ours": 0.9791
+  },
+  "disagreement": {
+    "only_ours": {
+      "ha": 996.36,
+      "dnbr_percentiles": {
+        "p5": 0.104,
+        "p25": 0.1219,
+        "p50": 0.1505,
+        "p75": 0.1966,
+        "p95": 0.2925
+      },
+      "masked_ha": 0.0,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 996.36,
+      "largest_pieces_ha": [
+        16.0,
+        13.64,
+        11.84,
+        9.88,
+        8.84
+      ],
+      "share_within_40m_of_agreed": 0.8407
+    },
+    "only_idecor": {
+      "ha": 877.84,
+      "dnbr_percentiles": {
+        "p5": 0.0066,
+        "p25": 0.0487,
+        "p50": 0.0716,
+        "p75": 0.0878,
+        "p95": 0.0983
+      },
+      "masked_ha": 2.6,
+      "outside_aoi_ha": 0.0,
+      "dnbr_at_least_0_10_ha": 12.04,
+      "largest_pieces_ha": [
+        26.12,
+        7.88,
+        5.44,
+        3.96,
+        3.84
+      ],
+      "share_within_40m_of_agreed": 0.9571
+    }
+  },
+  "threshold_sensitivity": {
+    "note": "Sensitivity check only: the pipeline keeps the USGS threshold of 0.10. dNBR exists only inside the area of interest, which was drawn from it.",
+    "rows": [
+      {
+        "dnbr_threshold": 0.05,
+        "total_ha": 43985.64,
+        "iou_with_idecor": 0.9445
+      },
+      {
+        "dnbr_threshold": 0.08,
+        "total_ha": 42783.52,
+        "iou_with_idecor": 0.9565
+      },
+      {
+        "dnbr_threshold": 0.1,
+        "total_ha": 42115.48,
+        "iou_with_idecor": 0.9564
+      },
+      {
+        "dnbr_threshold": 0.12,
+        "total_ha": 41415.8,
+        "iou_with_idecor": 0.9512
+      },
+      {
+        "dnbr_threshold": 0.15,
+        "total_ha": 40164.8,
+        "iou_with_idecor": 0.9341
+      },
+      {
+        "dnbr_threshold": 0.2,
+        "total_ha": 36930.2,
+        "iou_with_idecor": 0.8699
+      }
+    ]
+  },
+  "firms_viirs_snpp": {
+    "count": 2366,
+    "first_detection_utc": "2024-09-19T04:21Z",
+    "last_detection_utc": "2024-10-03T17:21Z",
+    "inside_our_scar": {
+      "count": 1878,
+      "share": 0.7937
+    },
+    "within_375m_of_our_scar": {
+      "count": 2325,
+      "share": 0.9827
+    },
+    "inside_idecor": {
+      "count": 1883,
+      "share": 0.7959
+    },
+    "over_1km_from_our_scar": {
+      "count": 14,
+      "share": 0.0059
+    },
+    "per_day": {
+      "2024-09-19": {
+        "count": 24,
+        "over_1km": 0
+      },
+      "2024-09-20": {
+        "count": 139,
+        "over_1km": 0
+      },
+      "2024-09-21": {
+        "count": 354,
+        "over_1km": 2
+      },
+      "2024-09-22": {
+        "count": 325,
+        "over_1km": 0
+      },
+      "2024-09-23": {
+        "count": 723,
+        "over_1km": 12
+      },
+      "2024-09-24": {
+        "count": 634,
+        "over_1km": 0
+      },
+      "2024-09-25": {
+        "count": 65,
+        "over_1km": 0
+      },
+      "2024-09-28": {
+        "count": 9,
+        "over_1km": 0
+      },
+      "2024-09-29": {
+        "count": 11,
+        "over_1km": 0
+      },
+      "2024-09-30": {
+        "count": 9,
+        "over_1km": 0
+      },
+      "2024-10-01": {
+        "count": 55,
+        "over_1km": 0
+      },
+      "2024-10-02": {
+        "count": 15,
+        "over_1km": 0
+      },
+      "2024-10-03": {
+        "count": 3,
+        "over_1km": 0
+      }
+    },
+    "over_1km_by_overpass": {
+      "2024-09-21T05:23Z": [
+        {
+          "lat": -31.03395,
+          "lon": -64.48477,
+          "distance_to_our_scar_m": 6821,
+          "distance_to_idecor_m": 6809,
+          "inside_idecor": false,
+          "scan_km": 0.39,
+          "track_km": 0.36,
+          "confidence": "n",
+          "frp_mw": 3.42,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -31.03457,
+          "lon": -64.48073,
+          "distance_to_our_scar_m": 6731,
+          "distance_to_idecor_m": 6747,
+          "inside_idecor": false,
+          "scan_km": 0.39,
+          "track_km": 0.36,
+          "confidence": "n",
+          "frp_mw": 3.42,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        }
+      ],
+      "2024-09-23T06:26Z": [
+        {
+          "lat": -30.80558,
+          "lon": -64.55216,
+          "distance_to_our_scar_m": 3489,
+          "distance_to_idecor_m": 3490,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 1.08,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81086,
+          "lon": -64.5741,
+          "distance_to_our_scar_m": 1373,
+          "distance_to_idecor_m": 1370,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 1.38,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 0.9099,
+            "median": -0.0061,
+            "max": 0.0534,
+            "share_at_least_0_10": 0.0
+          }
+        },
+        {
+          "lat": -30.81109,
+          "lon": -64.56665,
+          "distance_to_our_scar_m": 1974,
+          "distance_to_idecor_m": 1975,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 1.38,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81162,
+          "lon": -64.54912,
+          "distance_to_our_scar_m": 3551,
+          "distance_to_idecor_m": 3556,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 3.04,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.8119,
+          "lon": -64.53992,
+          "distance_to_our_scar_m": 3630,
+          "distance_to_idecor_m": 3628,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 1.92,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81206,
+          "lon": -64.57754,
+          "distance_to_our_scar_m": 1032,
+          "distance_to_idecor_m": 1027,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 3.88,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 0.3593,
+            "median": -0.0079,
+            "max": 0.0703,
+            "share_at_least_0_10": 0.0
+          }
+        },
+        {
+          "lat": -30.81231,
+          "lon": -64.57053,
+          "distance_to_our_scar_m": 1581,
+          "distance_to_idecor_m": 1581,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 2.38,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81292,
+          "lon": -64.55372,
+          "distance_to_our_scar_m": 3090,
+          "distance_to_idecor_m": 3095,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 1.08,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81326,
+          "lon": -64.54421,
+          "distance_to_our_scar_m": 3979,
+          "distance_to_idecor_m": 3983,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 1.08,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81899,
+          "lon": -64.54996,
+          "distance_to_our_scar_m": 3384,
+          "distance_to_idecor_m": 3384,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 3.12,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.81928,
+          "lon": -64.54069,
+          "distance_to_our_scar_m": 4148,
+          "distance_to_idecor_m": 4152,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 2.38,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        },
+        {
+          "lat": -30.82581,
+          "lon": -64.56861,
+          "distance_to_our_scar_m": 1768,
+          "distance_to_idecor_m": 1769,
+          "inside_idecor": false,
+          "scan_km": 0.78,
+          "track_km": 0.78,
+          "confidence": "n",
+          "frp_mw": 2.08,
+          "dnbr_within_375m": {
+            "share_outside_aoi": 1.0,
+            "median": null,
+            "max": null,
+            "share_at_least_0_10": null
+          }
+        }
+      ]
+    }
+  },
+  "projection": {
+    "idecor_polygon_utm_ha": 42033.2,
+    "idecor_polygon_ellipsoid_ha": 42046.2,
+    "ellipsoid_over_utm": 1.000311,
+    "idecor_attribute_ha": 42046,
+    "attribute_minus_utm_ha": 12.8,
+    "attribute_minus_ellipsoid_ha": -0.2,
+    "our_total_ellipsoid_ha": 42128.6
+  }
+}
