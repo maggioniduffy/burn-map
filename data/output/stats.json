@@ -1,0 +1,144 @@
+{
+  "fire": {
+    "name": "Capilla del Monte wildfire",
+    "start_date": "2024-09-19"
+  },
+  "images": {
+    "pre": [
+      {
+        "id": "S2B_20JLL_20240918_0_L2A",
+        "datetime": "2024-09-18T14:31:19.662000Z",
+        "processing_baseline": "05.11",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2B_20JLM_20240918_0_L2A",
+        "datetime": "2024-09-18T14:31:05.296000Z",
+        "processing_baseline": "05.11",
+        "boa_offset_already_applied": true
+      }
+    ],
+    "post": [
+      {
+        "id": "S2A_20JLL_20241003_0_L2A",
+        "datetime": "2024-10-03T14:31:24.925000Z",
+        "processing_baseline": "05.11",
+        "boa_offset_already_applied": true
+      },
+      {
+        "id": "S2A_20JLM_20241003_0_L2A",
+        "datetime": "2024-10-03T14:31:10.562000Z",
+        "processing_baseline": "05.11",
+        "boa_offset_already_applied": true
+      }
+    ]
+  },
+  "thresholds": {
+    "low": {
+      "min": 0.1,
+      "max": 0.27
+    },
+    "moderate_low": {
+      "min": 0.27,
+      "max": 0.44
+    },
+    "moderate_high": {
+      "min": 0.44,
+      "max": 0.66
+    },
+    "high": {
+      "min": 0.66,
+      "max": null
+    }
+  },
+  "total_burned_ha": 42115.48,
+  "classes": [
+    {
+      "class": "low",
+      "label": "Low severity",
+      "area_ha": 12345.8,
+      "percent": 29.31
+    },
+    {
+      "class": "moderate_low",
+      "label": "Moderate-low severity",
+      "area_ha": 22229.52,
+      "percent": 52.78
+    },
+    {
+      "class": "moderate_high",
+      "label": "Moderate-high severity",
+      "area_ha": 7496.68,
+      "percent": 17.8
+    },
+    {
+      "class": "high",
+      "label": "High severity",
+      "area_ha": 43.48,
+      "percent": 0.1
+    }
+  ],
+  "aoi_ha": 73639.68,
+  "masked_in_aoi": {
+    "either_date": {
+      "ha": 68.88,
+      "enclosed_in_scar_ha": 2.92,
+      "enclosed_with_dnbr_burned_ha": 2.56
+    },
+    "by_date_and_scl_class": {
+      "pre": {
+        "water": {
+          "ha": 58.08,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        },
+        "thin_cirrus": {
+          "ha": 6.0,
+          "enclosed_in_scar_ha": 1.2,
+          "enclosed_with_dnbr_burned_ha": 1.2
+        }
+      },
+      "post": {
+        "water": {
+          "ha": 59.76,
+          "enclosed_in_scar_ha": 1.72,
+          "enclosed_with_dnbr_burned_ha": 1.36
+        },
+        "thin_cirrus": {
+          "ha": 1.52,
+          "enclosed_in_scar_ha": 0.0,
+          "enclosed_with_dnbr_burned_ha": 0.0
+        }
+      }
+    }
+  },
+  "dropped_small_patches_ha": 78.2,
+  "min_patch_ha": 2.0,
+  "image_coordinates": [
+    [
+      -64.68,
+      -30.66
+    ],
+    [
+      -64.27,
+      -30.66
+    ],
+    [
+      -64.27,
+      -31.05
+    ],
+    [
+      -64.68,
+      -31.05
+    ]
+  ],
+  "limitations": [
+    "Severity thresholds are USGS reference values and are not calibrated for Cordoba vegetation.",
+    "No field validation: dNBR measures spectral change, not ground-observed damage.",
+    "The images are from 2024-09-18 and 2024-10-03; changes unrelated to the fire between those dates (harvest, ploughing, leaf growth) also affect dNBR.",
+    "Pixels classified as cloud, shadow, water, snow or invalid on either date are excluded; the automatic scene classification can mistake burn scars for shadow or water.",
+    "Only the area of interest is measured, and burned patches under 2 ha are dropped.",
+    "Unburned islands inside the fire perimeter are not counted as burned area.",
+    "Map polygons are generalised for the web; hectares come from the 20 m raster."
+  ]
+}

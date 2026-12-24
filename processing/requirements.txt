@@ -1,0 +1,4 @@
+pystac-client==0.9.1
+rasterio==1.5.2
+numpy==2.5.5
+geopandas==1.2.1
